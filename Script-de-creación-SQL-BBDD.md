@@ -1,4 +1,5 @@
 La base de datos es creada por el backend, con los roles siendo creados la primera vez y luego comentados. Haciendo un reverse engineer y forward engineer con MySQL Workbench este sería el script de creación, teniendo en cuenta que los AUTO_INCREMENT estarían por que la BBDD tiene datos ya cargados en ella, y que la opción Skip creation of FOREIGN KEYS no fue seleccionada:
+
 -- MySQL Workbench Forward Engineering
 
 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;

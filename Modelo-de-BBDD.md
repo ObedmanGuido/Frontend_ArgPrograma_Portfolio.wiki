@@ -1,0 +1,3 @@
+El esquema de la base de datos actual sería la siguiente:
+![Modelo de BBDD](https://user-images.githubusercontent.com/94758533/164998041-e1e494d8-c65e-4201-923c-4f4acdb298df.png)
+Al tener que ser una base de datos relacional, la tabla persona está como la central, educación, experiencia_laboral, skill y proyecto se relacionan de una (persona) a muchas (las otras). La tabla persona_usuario funciona como una tabla para conectar las tablas persona y usuario (esto se hace directamente en la base de datos, no hay API para hacerlo). Las tablas usuario y rol estan conectadas por la tabla usuario_rol, para crear los perfiles de usuario y administrador.

@@ -27,15 +27,14 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`persona` (
   `aboutpersona` VARCHAR(1000) NOT NULL,
   `address` VARCHAR(255) NOT NULL,
   `bannerpicture` VARCHAR(255) NULL DEFAULT NULL,
-  `dayofbirth` INT NOT NULL,
-  `fullname` VARCHAR(255) NOT NULL,
-  `monthofbirth` VARCHAR(255) NOT NULL,
+  `dateofbirth` DATE NOT NULL,
+  `email` VARCHAR(255) NOT NULL,
   `name` VARCHAR(255) NOT NULL,
   `position` VARCHAR(255) NOT NULL,
   `profilepicture` VARCHAR(255) NULL DEFAULT NULL,
   `surname` VARCHAR(255) NOT NULL,
+  `telephone` VARCHAR(255) NOT NULL,
   `title` VARCHAR(255) NOT NULL,
-  `yearofbirth` INT NOT NULL,
   PRIMARY KEY (`id`))
 ENGINE = InnoDB
 AUTO_INCREMENT = 2
@@ -47,11 +46,12 @@ DEFAULT CHARACTER SET = utf8mb3;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `bbddportfolio`.`educacion` (
   `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `currenteducation` BIT(1) NULL DEFAULT NULL,
   `educationdescription` VARCHAR(1000) NOT NULL,
-  `endyear` INT NOT NULL,
+  `enddate` DATE NOT NULL,
   `logo` VARCHAR(255) NULL DEFAULT NULL,
   `schoolname` VARCHAR(255) NOT NULL,
-  `startyear` INT NOT NULL,
+  `startdate` DATE NOT NULL,
   `studiesstatus` VARCHAR(255) NOT NULL,
   `title` VARCHAR(255) NOT NULL,
   `typeofschool` VARCHAR(255) NOT NULL,
@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`educacion` (
     REFERENCES `bbddportfolio`.`persona` (`id`)
     ON DELETE CASCADE)
 ENGINE = InnoDB
-AUTO_INCREMENT = 2
+AUTO_INCREMENT = 3
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -73,12 +73,11 @@ DEFAULT CHARACTER SET = utf8mb3;
 CREATE TABLE IF NOT EXISTS `bbddportfolio`.`experiencia_laboral` (
   `id` BIGINT NOT NULL AUTO_INCREMENT,
   `company` VARCHAR(255) NOT NULL,
-  `endmonth` VARCHAR(255) NOT NULL,
-  `endyear` INT NOT NULL,
+  `currentjob` BIT(1) NULL DEFAULT NULL,
+  `enddate` DATE NOT NULL,
   `logo` VARCHAR(255) NULL DEFAULT NULL,
   `position` VARCHAR(255) NOT NULL,
-  `startmonth` VARCHAR(255) NOT NULL,
-  `startyear` INT NOT NULL,
+  `startdate` DATE NOT NULL,
   `workdescription` VARCHAR(1000) NOT NULL,
   `persona_id` BIGINT NOT NULL,
   PRIMARY KEY (`id`),
@@ -88,7 +87,7 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`experiencia_laboral` (
     REFERENCES `bbddportfolio`.`persona` (`id`)
     ON DELETE CASCADE)
 ENGINE = InnoDB
-AUTO_INCREMENT = 2
+AUTO_INCREMENT = 4
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -132,17 +131,14 @@ DEFAULT CHARACTER SET = utf8mb3;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `bbddportfolio`.`proyecto` (
   `id` BIGINT NOT NULL AUTO_INCREMENT,
-  `media1` VARCHAR(255) NULL DEFAULT NULL,
-  `media2` VARCHAR(255) NULL DEFAULT NULL,
-  `media3` VARCHAR(255) NULL DEFAULT NULL,
-  `media4` VARCHAR(255) NULL DEFAULT NULL,
-  `media5` VARCHAR(255) NULL DEFAULT NULL,
+  `creationdate` DATE NOT NULL,
+  `image1` VARCHAR(255) NULL DEFAULT NULL,
+  `image2` VARCHAR(255) NULL DEFAULT NULL,
+  `image3` VARCHAR(255) NULL DEFAULT NULL,
   `projectdescription` VARCHAR(1000) NOT NULL,
   `projectlink` VARCHAR(255) NOT NULL,
   `projectname` VARCHAR(255) NOT NULL,
-  `realizationday` INT NOT NULL,
-  `realizationmonth` VARCHAR(255) NOT NULL,
-  `realizationyear` INT NOT NULL,
+  `video` VARCHAR(255) NULL DEFAULT NULL,
   `persona_id` BIGINT NOT NULL,
   PRIMARY KEY (`id`),
   INDEX `FKh9q3ib0v2a6x56ch8dbcw40by` (`persona_id` ASC) VISIBLE,
@@ -151,6 +147,7 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`proyecto` (
     REFERENCES `bbddportfolio`.`persona` (`id`)
     ON DELETE CASCADE)
 ENGINE = InnoDB
+AUTO_INCREMENT = 2
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -184,7 +181,7 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`skill` (
     REFERENCES `bbddportfolio`.`persona` (`id`)
     ON DELETE CASCADE)
 ENGINE = InnoDB
-AUTO_INCREMENT = 2
+AUTO_INCREMENT = 3
 DEFAULT CHARACTER SET = utf8mb3;
 
 

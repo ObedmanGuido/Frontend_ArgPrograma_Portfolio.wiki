@@ -1,4 +1,4 @@
-La base de datos es creada por el backend, con los roles siendo creados la primera vez y luego comentados. Haciendo un reverse engineer y forward engineer con MySQL Workbench este sería el script de creación, teniendo en cuenta que los AUTO_INCREMENT estarían por que la BBDD tiene datos ya cargados en ella, y que la opción Skip creation of FOREIGN KEYS no fue seleccionada:
+La base de datos es creada por el backend, con los roles, las provincias y los tipos de skill siendo creados la primera vez y luego comentados. Haciendo un reverse engineer y forward engineer con MySQL Workbench este sería el script de creación, teniendo en cuenta que los AUTO_INCREMENT estarían por que la BBDD tiene datos ya cargados en ella, y que la opción Skip creation of FOREIGN KEYS no fue seleccionada:
 
 -- MySQL Workbench Forward Engineering
 
@@ -20,12 +20,23 @@ CREATE SCHEMA IF NOT EXISTS `bbddportfolio` DEFAULT CHARACTER SET utf8 ;
 USE `bbddportfolio` ;
 
 -- -----------------------------------------------------
+-- Table `bbddportfolio`.`provincia`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `bbddportfolio`.`provincia` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `provincename` VARCHAR(255) NOT NULL,
+  PRIMARY KEY (`id`))
+ENGINE = InnoDB
+AUTO_INCREMENT = 50
+DEFAULT CHARACTER SET = utf8mb3;
+
+
+-- -----------------------------------------------------
 -- Table `bbddportfolio`.`persona`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `bbddportfolio`.`persona` (
   `id` BIGINT NOT NULL AUTO_INCREMENT,
   `aboutpersona` VARCHAR(1000) NOT NULL,
-  `address` VARCHAR(255) NOT NULL,
   `bannerpicture` VARCHAR(255) NULL DEFAULT NULL,
   `dateofbirth` DATE NOT NULL,
   `email` VARCHAR(255) NOT NULL,
@@ -35,7 +46,12 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`persona` (
   `surname` VARCHAR(255) NOT NULL,
   `telephone` VARCHAR(255) NOT NULL,
   `title` VARCHAR(255) NOT NULL,
-  PRIMARY KEY (`id`))
+  `provincia_id` BIGINT NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  INDEX `FKkj4ju35bax6vocjokn2fn2ch0` (`provincia_id` ASC) VISIBLE,
+  CONSTRAINT `FKkj4ju35bax6vocjokn2fn2ch0`
+    FOREIGN KEY (`provincia_id`)
+    REFERENCES `bbddportfolio`.`provincia` (`id`))
 ENGINE = InnoDB
 AUTO_INCREMENT = 2
 DEFAULT CHARACTER SET = utf8mb3;
@@ -63,7 +79,7 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`educacion` (
     REFERENCES `bbddportfolio`.`persona` (`id`)
     ON DELETE CASCADE)
 ENGINE = InnoDB
-AUTO_INCREMENT = 3
+AUTO_INCREMENT = 2
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -87,7 +103,6 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`experiencia_laboral` (
     REFERENCES `bbddportfolio`.`persona` (`id`)
     ON DELETE CASCADE)
 ENGINE = InnoDB
-AUTO_INCREMENT = 4
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -147,7 +162,6 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`proyecto` (
     REFERENCES `bbddportfolio`.`persona` (`id`)
     ON DELETE CASCADE)
 ENGINE = InnoDB
-AUTO_INCREMENT = 2
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -164,24 +178,39 @@ DEFAULT CHARACTER SET = utf8mb3;
 
 
 -- -----------------------------------------------------
+-- Table `bbddportfolio`.`skill_tipo`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `bbddportfolio`.`skill_tipo` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `typename` VARCHAR(255) NOT NULL,
+  PRIMARY KEY (`id`))
+ENGINE = InnoDB
+AUTO_INCREMENT = 6
+DEFAULT CHARACTER SET = utf8mb3;
+
+
+-- -----------------------------------------------------
 -- Table `bbddportfolio`.`skill`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `bbddportfolio`.`skill` (
   `id` BIGINT NOT NULL AUTO_INCREMENT,
-  `levelname` VARCHAR(255) NOT NULL,
   `levelnumber` INT NOT NULL,
   `skilldescription` VARCHAR(1000) NULL DEFAULT NULL,
   `skillname` VARCHAR(255) NOT NULL,
-  `skilltype` VARCHAR(255) NOT NULL,
   `persona_id` BIGINT NOT NULL,
+  `skill_tipo_id` BIGINT NOT NULL,
   PRIMARY KEY (`id`),
   INDEX `FKq5lt52vexik5gkhcy4v6r03eb` (`persona_id` ASC) VISIBLE,
+  INDEX `FKlbbjqoektu1bs5u7mio0jxmst` (`skill_tipo_id` ASC) VISIBLE,
+  CONSTRAINT `FKlbbjqoektu1bs5u7mio0jxmst`
+    FOREIGN KEY (`skill_tipo_id`)
+    REFERENCES `bbddportfolio`.`skill_tipo` (`id`),
   CONSTRAINT `FKq5lt52vexik5gkhcy4v6r03eb`
     FOREIGN KEY (`persona_id`)
     REFERENCES `bbddportfolio`.`persona` (`id`)
     ON DELETE CASCADE)
 ENGINE = InnoDB
-AUTO_INCREMENT = 3
+AUTO_INCREMENT = 5
 DEFAULT CHARACTER SET = utf8mb3;
 
 

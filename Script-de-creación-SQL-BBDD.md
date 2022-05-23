@@ -1,4 +1,4 @@
-La base de datos es creada por el backend, con los roles, las provincias y los tipos de skill siendo creados la primera vez y luego comentados. Haciendo un reverse engineer y forward engineer con MySQL Workbench este sería el script de creación, teniendo en cuenta que los AUTO_INCREMENT estarían por que la BBDD tiene datos ya cargados en ella, y que la opción Skip creation of FOREIGN KEYS no fue seleccionada:
+La base de datos es creada por el backend, con los roles, las provincias y los tipos de skill siendo creados la primera vez y luego comentados. Haciendo un reverse engineer y forward engineer con MySQL Workbench este sería el script de creación, teniendo en cuenta que los AUTO_INCREMENT estarían por que la BBDD tiene datos ya cargados en ella, y que la opción Skip creation of FOREIGN KEYS no fue seleccionada, a diferencia de la opción Include model attached scripts que fue seleccionada:
 
 -- MySQL Workbench Forward Engineering
 
@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`provincia` (
   `provincename` VARCHAR(255) NOT NULL,
   PRIMARY KEY (`id`))
 ENGINE = InnoDB
-AUTO_INCREMENT = 50
+AUTO_INCREMENT = 26
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -103,6 +103,7 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`experiencia_laboral` (
     REFERENCES `bbddportfolio`.`persona` (`id`)
     ON DELETE CASCADE)
 ENGINE = InnoDB
+AUTO_INCREMENT = 2
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -119,7 +120,7 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`usuario` (
   UNIQUE INDEX `UK_5171l57faosmj8myawaucatdw` (`email` ASC) VISIBLE,
   UNIQUE INDEX `UK_863n1y3x0jalatoir4325ehal` (`username` ASC) VISIBLE)
 ENGINE = InnoDB
-AUTO_INCREMENT = 6
+AUTO_INCREMENT = 2
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -173,7 +174,7 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`rol` (
   `rol_nombre` VARCHAR(255) NULL DEFAULT NULL,
   PRIMARY KEY (`id`))
 ENGINE = InnoDB
-AUTO_INCREMENT = 7
+AUTO_INCREMENT = 3
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -210,7 +211,7 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`skill` (
     REFERENCES `bbddportfolio`.`persona` (`id`)
     ON DELETE CASCADE)
 ENGINE = InnoDB
-AUTO_INCREMENT = 5
+AUTO_INCREMENT = 2
 DEFAULT CHARACTER SET = utf8mb3;
 
 

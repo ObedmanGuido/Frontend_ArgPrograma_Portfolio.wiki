@@ -58,6 +58,30 @@ DEFAULT CHARACTER SET = utf8mb3;
 
 
 -- -----------------------------------------------------
+-- Table `bbddportfolio`.`educacion_estado`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `bbddportfolio`.`educacion_estado` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `educationstatus` VARCHAR(255) NOT NULL,
+  PRIMARY KEY (`id`))
+ENGINE = InnoDB
+AUTO_INCREMENT = 4
+DEFAULT CHARACTER SET = utf8mb3;
+
+
+-- -----------------------------------------------------
+-- Table `bbddportfolio`.`educacion_tipo`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `bbddportfolio`.`educacion_tipo` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `educationtype` VARCHAR(255) NOT NULL,
+  PRIMARY KEY (`id`))
+ENGINE = InnoDB
+AUTO_INCREMENT = 9
+DEFAULT CHARACTER SET = utf8mb3;
+
+
+-- -----------------------------------------------------
 -- Table `bbddportfolio`.`educacion`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `bbddportfolio`.`educacion` (
@@ -68,18 +92,26 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`educacion` (
   `logo` VARCHAR(255) NULL DEFAULT NULL,
   `schoolname` VARCHAR(255) NOT NULL,
   `startdate` DATE NOT NULL,
-  `studiesstatus` VARCHAR(255) NOT NULL,
   `title` VARCHAR(255) NOT NULL,
-  `typeofschool` VARCHAR(255) NOT NULL,
+  `educacion_estado_id` BIGINT NOT NULL,
+  `educacion_tipo_id` BIGINT NOT NULL,
   `persona_id` BIGINT NOT NULL,
   PRIMARY KEY (`id`),
+  INDEX `FKaf86wblh7kmqn5u8lj9y5q0rf` (`educacion_estado_id` ASC) VISIBLE,
+  INDEX `FKat4hgt4y58qkxk3vjy9evglda` (`educacion_tipo_id` ASC) VISIBLE,
   INDEX `FK8co4tldnpfbl6l8oc06veg4jr` (`persona_id` ASC) VISIBLE,
   CONSTRAINT `FK8co4tldnpfbl6l8oc06veg4jr`
     FOREIGN KEY (`persona_id`)
     REFERENCES `bbddportfolio`.`persona` (`id`)
-    ON DELETE CASCADE)
+    ON DELETE CASCADE,
+  CONSTRAINT `FKaf86wblh7kmqn5u8lj9y5q0rf`
+    FOREIGN KEY (`educacion_estado_id`)
+    REFERENCES `bbddportfolio`.`educacion_estado` (`id`),
+  CONSTRAINT `FKat4hgt4y58qkxk3vjy9evglda`
+    FOREIGN KEY (`educacion_tipo_id`)
+    REFERENCES `bbddportfolio`.`educacion_tipo` (`id`))
 ENGINE = InnoDB
-AUTO_INCREMENT = 2
+AUTO_INCREMENT = 9
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -103,7 +135,7 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`experiencia_laboral` (
     REFERENCES `bbddportfolio`.`persona` (`id`)
     ON DELETE CASCADE)
 ENGINE = InnoDB
-AUTO_INCREMENT = 2
+AUTO_INCREMENT = 3
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -163,6 +195,7 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`proyecto` (
     REFERENCES `bbddportfolio`.`persona` (`id`)
     ON DELETE CASCADE)
 ENGINE = InnoDB
+AUTO_INCREMENT = 2
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -211,7 +244,7 @@ CREATE TABLE IF NOT EXISTS `bbddportfolio`.`skill` (
     REFERENCES `bbddportfolio`.`persona` (`id`)
     ON DELETE CASCADE)
 ENGINE = InnoDB
-AUTO_INCREMENT = 2
+AUTO_INCREMENT = 4
 DEFAULT CHARACTER SET = utf8mb3;
 
 

@@ -8,4 +8,4 @@ Banner:
 
 Header del frontend:
 
-![Header frontend](https://user-images.githubusercontent.com/94758533/171414394-39d4180d-078a-41ca-90d4-2faef356b482.png)
+![Header frontend](https://user-images.githubusercontent.com/94758533/171417924-c40220b6-912d-4298-a923-2e6f4aa45a4e.png)
